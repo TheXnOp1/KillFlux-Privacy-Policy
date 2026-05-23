@@ -181,7 +181,7 @@
 
     <div class="container">
 
-        <span class="last-updated">Last updated: April 21, 2026</span>
+        <span class="last-updated">Last updated: May 23, 2026</span>
 
         <div class="highlight">
             <p><strong>Short version:</strong> KillFlux does not sell your data. We collect minimal analytics to improve the app. All app-killing operations happen entirely on your device.</p>
@@ -202,7 +202,12 @@
 
         <div class="card">
             <div class="card-title">📱 Advertising Data (Google AdMob)</div>
-            <p>Free users see ads served by Google AdMob. AdMob may collect device identifiers and usage data to serve relevant ads. You can opt out of personalised ads via your device settings: <em>Google Settings → Ads → Opt out of Ads Personalisation</em>.</p>
+            <p>Free users see ads served by Google AdMob, including banner and interstitial ads. AdMob may collect device identifiers and usage data to serve relevant ads. You can opt out of personalised ads via your device settings: <em>Google Settings → Ads → Opt out of Ads Personalisation</em>.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title">📋 Kill History (Local Storage Only)</div>
+            <p>KillFlux stores a local history of your app-killing activity (date and number of apps killed per day) in a database on your device. This data is used to display the Kill History screen and usage statistics within the app. It is never transmitted to any server and remains entirely on your device.</p>
         </div>
 
         <div class="card">
@@ -219,7 +224,8 @@
         <h2>3. Information We Do NOT Collect</h2>
         <ul>
             <li>We do <strong>not</strong> collect your name, email address, or any contact information</li>
-            <li>We do <strong>not</strong> collect the list of apps you kill or your whitelist</li>
+            <li>We do <strong>not</strong> collect the specific apps you kill — only the count per day (stored locally)</li>
+            <li>We do <strong>not</strong> collect your whitelist entries or the names of apps in your whitelist</li>
             <li>We do <strong>not</strong> collect your scheduler rules or automation settings</li>
             <li>We do <strong>not</strong> store or transmit any data processed by Shizuku</li>
             <li>We do <strong>not</strong> sell, rent, or share your data with third parties for marketing</li>
@@ -259,7 +265,8 @@
 
         <!-- 7. Data Storage -->
         <h2>7. Data Storage and Security</h2>
-        <p>All user preferences (whitelist, scheduler rules, settings) are stored locally on your device using Android SharedPreferences. This data never leaves your device.</p>
+        <p>All user preferences (whitelist, scheduler rules, settings) are stored locally on your device using Android SharedPreferences. Kill history statistics are stored locally using an SQLite database. Neither of these ever leaves your device.</p>
+        <p>On first launch, KillFlux displays an onboarding screen where you must agree to this Privacy Policy and the Terms of Use before using the app.</p>
         <p>We have disabled Android's backup feature (<code>android:allowBackup="false"</code>) to prevent your app settings from being included in device backups.</p>
 
         <!-- 8. Children's Privacy -->
@@ -284,7 +291,7 @@
         <div class="contact-card">
             <h3>Questions or Concerns?</h3>
             <p>If you have any questions about this Privacy Policy or our data practices, please contact us.</p>
-            <a href="mailto:privacy@killflux.app">privacy@killflux.app</a>
+            <a href="mailto:support.turbofps@gmail.com">support.turbofps@gmail.com</a>
         </div>
 
     </div>
