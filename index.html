@@ -181,10 +181,10 @@
 
     <div class="container">
 
-        <span class="last-updated">Last updated: May 23, 2026</span>
+        <span class="last-updated">Last updated: August 19, 2026</span>
 
         <div class="highlight">
-            <p><strong>Short version:</strong> KillFlux does not sell your data. We collect minimal analytics to improve the app. All app-killing operations happen entirely on your device.</p>
+            <p><strong>Short version:</strong> KillFlux does not sell your data. We collect minimal anonymous analytics to improve the app, and show ads via Google AdMob. All app-killing operations happen entirely on your device.</p>
         </div>
 
         <!-- 1. Introduction -->
@@ -211,11 +211,6 @@
         </div>
 
         <div class="card">
-            <div class="card-title">💳 Purchase Data (Google Play Billing)</div>
-            <p>If you subscribe to KillFlux Pro, your purchase is processed entirely by Google Play. We receive only a confirmation token. We do not have access to your payment card details.</p>
-        </div>
-
-        <div class="card">
             <div class="card-title">🔧 Shizuku / Shell Access</div>
             <p>KillFlux uses the Shizuku API to execute shell commands (such as <code>am force-stop</code>) on your device. These commands run entirely locally on your device. No shell output or command history is transmitted to our servers.</p>
         </div>
@@ -228,6 +223,7 @@
             <li>We do <strong>not</strong> collect your whitelist entries or the names of apps in your whitelist</li>
             <li>We do <strong>not</strong> collect your scheduler rules or automation settings</li>
             <li>We do <strong>not</strong> store or transmit any data processed by Shizuku</li>
+            <li>We do <strong>not</strong> process in-app purchases — KillFlux is free and ad-supported</li>
             <li>We do <strong>not</strong> sell, rent, or share your data with third parties for marketing</li>
             <li>We do <strong>not</strong> access your contacts, messages, camera, or microphone</li>
         </ul>
@@ -238,8 +234,7 @@
         <ul>
             <li><strong>App improvement</strong> — understanding which features are used most</li>
             <li><strong>Crash diagnosis</strong> — identifying and fixing bugs</li>
-            <li><strong>Ad delivery</strong> — serving ads to free-tier users (via Google AdMob)</li>
-            <li><strong>Subscription management</strong> — verifying Pro subscription status via Google Play</li>
+            <li><strong>Ad delivery</strong> — serving ads via Google AdMob</li>
         </ul>
 
         <!-- 5. Third-Party Services -->
@@ -248,20 +243,19 @@
         <ul>
             <li><a href="https://policies.google.com/privacy" target="_blank">Google Firebase Analytics</a> — anonymous usage analytics</li>
             <li><a href="https://policies.google.com/technologies/ads" target="_blank">Google AdMob</a> — advertising (free users only)</li>
-            <li><a href="https://play.google.com/about/play-terms/" target="_blank">Google Play Billing</a> — subscription processing</li>
             <li><a href="https://github.com/RikkaApps/Shizuku" target="_blank">Shizuku</a> — privileged shell API (no data collection)</li>
         </ul>
 
         <!-- 6. Permissions -->
         <h2>6. App Permissions Explained</h2>
         <ul>
-            <li><strong>QUERY_ALL_PACKAGES</strong> — required to list installed apps for the kill list</li>
-            <li><strong>FOREGROUND_SERVICE</strong> — required for the Scheduler service to run in background</li>
-            <li><strong>POST_NOTIFICATIONS</strong> — required to show the persistent Scheduler notification</li>
-            <li><strong>ACCESS_WIFI_STATE</strong> — required for Wi-Fi connected/disconnected scheduler triggers</li>
-            <li><strong>INTERNET</strong> — required for Firebase Analytics and AdMob</li>
+            <li><strong>INTERNET</strong> — required for Firebase Analytics and AdMob ads</li>
+            <li><strong>ACCESS_NETWORK_STATE</strong> — checks connectivity before loading ads</li>
+            <li><strong>FOREGROUND_SERVICE</strong> — required for the Scheduler service to run in the background</li>
+            <li><strong>POST_NOTIFICATIONS</strong> — required to show the persistent service notification on Android 13+</li>
+            <li><strong>ACCESS_WIFI_STATE</strong> — required for the Wi-Fi connected scheduler trigger</li>
         </ul>
-        <p>KillFlux does <strong>not</strong> request location, camera, microphone, contacts, or storage permissions.</p>
+        <p>KillFlux uses Android intent-based package visibility (not QUERY_ALL_PACKAGES) to detect launcher apps. It does <strong>not</strong> request location, camera, microphone, contacts, or storage permissions.</p>
 
         <!-- 7. Data Storage -->
         <h2>7. Data Storage and Security</h2>
